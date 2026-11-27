@@ -166,7 +166,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid va
       <ul>
         <li><strong>Progress isn’t one thing.</strong> Some indicators improved dramatically, some got worse, and some barely moved. “Are things getting better?” depends on which ones you look at.</li>
         <li><strong>Averages hide groups.</strong> A national average can improve while some groups fall behind. Ask who gained, and who didn’t.</li>
-        <li><strong>The starting year shapes the story.</strong> Homicide fell a lot from 1980 but is slightly higher than in 2000. Pick a different start and you can tell a different story with the same data.</li>
+        <li><strong>The starting year shapes the story.</strong> Homicide fell a lot from 1980. But in CDC’s 2024 data, it was slightly higher than in 2000. Pick a different start and you can tell a different story with the same data. (Newer numbers can change the story too: the FBI’s 2025 murder rate was well below 2000’s.)</li>
         <li><strong>Better isn’t the same as good.</strong> An indicator can improve and still be a serious problem.</li>
         <li><strong>Measurement changes.</strong> Surveys and definitions change over time. Each card’s details note the breaks that matter.</li>
       </ul>
@@ -298,9 +298,9 @@ const DATA = [
   /* ---------------- Safety ---------------- */
   {id: "homicide", cat: "safety", title: "Homicide", def: "Homicide deaths per 100,000 people, age-adjusted", unitShort: "Per 100,000", better: "lower",
     vals: {c1980: {v: 10.4, year: "1980"}, c2000: {v: 5.9, year: "2000"}, latest: {v: 6.2, year: "2024"}},
-    note: "The homicide rate is down about 40% from 1980. Most of that drop happened in the 1990s. Compared with 2000, it’s slightly higher (up 5%), which shows how much the starting year matters. The FBI’s count for 2025 shows murder falling further, to its lowest rate since the 1950s.",
-    caveat: "Death coding changed from ICD-9 to ICD-10 in 1999.",
-    src: [S.slct, S.vsrr]},
+    note: "The homicide rate is down about 40% from 1980. Most of that drop happened in the 1990s. In CDC’s 2024 data, it was slightly higher than in 2000 (up 5%), which shows how much the starting year matters. The FBI, which counts murders from police reports rather than death certificates, found the rate fell sharply again in 2025, to 4.1 per 100,000. That’s well below the FBI’s 2000 rate of 5.5 and ties 1955 and 1956 for the lowest since its national estimates began. CDC’s 2025 death data weren’t final when we checked.",
+    caveat: "Chart values are CDC death-certificate data. The FBI figures in the note count murder and nonnegligent manslaughter reported to police, so they run lower than CDC’s homicide counts. Death coding changed from ICD-9 to ICD-10 in 1999.",
+    src: [S.slct, S.vsrr, S.fbi19, S.fbi25]},
 {id: "violent", cat: "safety", title: "Violent crime reported to police", def: "Violent crimes known to police per 100,000 people (FBI estimates)", unitShort: "Per 100,000", dp: 1, better: "lower",
     vals: {c1980: {v: 596.6, year: "1980"}, c2000: {v: 506.5, year: "2000"}, latest: {v: 327.6, year: "2025"}},
     note: "Violent crime peaked in the early 1990s and has fallen a lot since. It dropped again in 2025, from 362.9 to 327.6 per 100,000. In Gallup polls, most Americans say crime is rising in most years, even when it’s falling.",
