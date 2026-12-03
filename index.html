@@ -20,6 +20,12 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* Main landmark for screen readers; keeps the same spacing as before. */
 .wrap-main { display: block; }
+
+/* accessibility helpers */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 10000; padding: .55rem .9rem; background: #111; color: #fff; border-radius: 6px; font-weight: 600; text-decoration: none; outline: 3px solid #fff; outline-offset: 0; }
+.skip-link:focus { top: .75rem; }
+main:focus { outline: none; }
 </style>
 <title>Better or Worse?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,13 +100,13 @@ h1 .b{color:var(--better)} h1 .w{color:var(--worse)}
 .chip{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:18px;letter-spacing:.03em;padding:2px 10px;border-radius:6px;color:#fff;line-height:1.3}
 .chip.better{background:var(--better)} .chip.worse{background:var(--worse)} .chip.same{background:var(--same)}
 .yours{font-size:13px;color:var(--muted)}
-.yours b{color:var(--ink)}
+.yours strong{color:var(--ink)}
 .spark{width:100%;height:auto;display:block}
 .spark text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
 .spark .val{fill:var(--ink);font-weight:500;font-size:12px}
 .change{font-size:14px;font-weight:600}
 .s2k{font-size:13px;color:var(--muted)}
-.s2k b.better{color:var(--better)} .s2k b.worse{color:var(--worse)} .s2k b.same{color:var(--ink)}
+.s2k strong.better{color:var(--better)} .s2k strong.worse{color:var(--worse)} .s2k strong.same{color:var(--ink)}
 .more{align-self:flex-start;border:0;background:none;padding:0;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .more:hover{color:var(--ink)}
 
@@ -136,15 +142,16 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid va
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="wrap" lang="en" id="top">
   <header>
-    <div class="eyebrow">Social trends · United States · By Gwen Sharp · <a href="https://x.com/gsharpokie" target="_blank" rel="noopener">@gsharpokie</a></div>
+    <div class="eyebrow">Social trends · United States · By Gwen Sharp · <a href="https://x.com/gsharpokie" target="_blank" rel="noopener">@gsharpokie<span class="vh"> (opens in a new tab)</span></a></div>
     <h1><span class="b">Better</span> or <span class="w">worse?</span></h1>
     <p class="lede">Since about 1980, has life in the U.S. gotten better or worse? For each indicator, make your guess. Then see what the data show.</p>
     <p class="lede sub">“About the same” means a change of less than 5% in either direction (1% for life expectancy, which moves slowly). A few indicators start later than 1980 because that’s where the data begin; each card says when. Each answer also shows the change since 2000, because the starting year can change the story.</p>
   </header>
-  <main class="wrap-main">
+  <main id="main" class="wrap-main" tabindex="-1">
 
   <div class="score" id="score">
     <div class="srow">
@@ -185,7 +192,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid va
       <h2>A measurement puzzle</h2>
       <p>Published U.S. maternal mortality rates roughly doubled between 2000 and 2024. But most of that rise comes from how deaths are recorded. Starting in 2003, states gradually added a pregnancy checkbox to death certificates, which caught deaths that were missed before. When CDC researchers compared 2002 and 2018 using the old method, the rates were about the same (8.9 and 8.7 per 100,000).</p>
       <p>That’s why maternal mortality isn’t one of the cards. It’s also a good reminder to ask “did the thing change, or did the way we count it change?”</p>
-      <p class="caveat">Sources: <a href="https://www.cdc.gov/nchs/data/nvsr/nvsr69/nvsr69-02-508.pdf" target="_blank" rel="noopener">NCHS, NVSR 69(2), 2020</a>; <a href="https://www.cdc.gov/nchs/data/hestat/hestat113.pdf" target="_blank" rel="noopener">NCHS Health E-Stat 113, 2026</a>.</p>
+      <p class="caveat">Sources: <a href="https://www.cdc.gov/nchs/data/nvsr/nvsr69/nvsr69-02-508.pdf" target="_blank" rel="noopener">NCHS, NVSR 69(2), 2020<span class="vh"> (opens in a new tab)</span></a>; <a href="https://www.cdc.gov/nchs/data/hestat/hestat113.pdf" target="_blank" rel="noopener">NCHS Health E-Stat 113, 2026<span class="vh"> (opens in a new tab)</span></a>.</p>
     </div>
   </section>
 
@@ -423,7 +430,7 @@ function since2000(d){
   if (!d.vals.c1980 || !a || !b) return "";
   const rel = (b.v - a.v) / a.v;
   const v = Math.abs(rel) < (d.band ?? 0.05) ? "same" : ((d.better === "higher") === (rel > 0) ? "better" : "worse");
-  return `<div class="s2k">Since ${a.year}: <b class="${v}">${LABEL[v]}</b> (${pctStr(rel)})</div>`;
+  return `<div class="s2k">Since ${a.year}: <strong class="${v}">${LABEL[v]}</strong> (${pctStr(rel)})</div>`;
 }
 function fmt(d, x){
   const dp = d.dp ?? 1;
@@ -481,7 +488,7 @@ function renderCard(d){
   const o = outcome(d), p = pts(d);
   c.classList.add("done", o.verdict);
   const right = g === o.verdict && g !== "reveal";
-  const yours = g === "reveal" ? "" : right ? `You said <b>${LABEL[g]}</b> ✓` : `You said <b>${LABEL[g]}</b>`;
+  const yours = g === "reveal" ? "" : right ? `You said <strong>${LABEL[g]}</strong> ✓` : `You said <strong>${LABEL[g]}</strong>`;
   c.querySelector(".result").innerHTML = `
     <div class="verdict"><span class="chip ${o.verdict}">${LABEL[o.verdict]}</span><span class="yours">${yours}</span></div>
     ${since2000(d)}
@@ -543,7 +550,7 @@ function openDrawer(id, from){
     <p class="caveat" style="margin-top:6px">${d.def}</p>
     <h4>What’s behind it</h4><p>${d.note}</p>
     ${d.caveat ? `<h4>Fine print</h4><p class="caveat">${d.caveat}</p>` : ""}
-    <h4>Source</h4><p class="src">${d.src.map(x => `<a href="${x.url}" target="_blank" rel="noopener">${x.name}</a>`).join("; ")}</p>`;
+    <h4>Source</h4><p class="src">${d.src.map(x => `<a href="${x.url}" target="_blank" rel="noopener">${x.name}<span class="vh"> (opens in a new tab)</span></a>`).join("; ")}</p>`;
   drawer.querySelector(".close").addEventListener("click", closeDrawer);
   drawer.inert = false; drawer.classList.add("open"); scrim.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
   document.body.classList.add("locked");
@@ -572,7 +579,7 @@ function onScroll(){ toTop.hidden = window.scrollY < 700; }
 window.addEventListener("scroll", onScroll, {passive: true}); onScroll();
 toTop.addEventListener("click", () => window.scrollTo({top: 0, behavior: reduceMotion() ? "auto" : "smooth"}));
 
-document.getElementById("foot").innerHTML = `Created by Gwen Sharp (<a href="https://x.com/gsharpokie" target="_blank" rel="noopener">@gsharpokie</a>). Data compiled ${AS_OF} from U.S. federal statistical agencies and other primary sources listed on each card. “About the same” means less than a 5% change between the first and last year shown (1% for life expectancy). Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.`;
+document.getElementById("foot").innerHTML = `Created by Gwen Sharp (<a href="https://x.com/gsharpokie" target="_blank" rel="noopener">@gsharpokie<span class="vh"> (opens in a new tab)</span></a>). Data compiled ${AS_OF} from U.S. federal statistical agencies and other primary sources listed on each card. “About the same” means less than a 5% change between the first and last year shown (1% for life expectancy). Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0<span class="vh"> (opens in a new tab)</span></a>.`;
 build(); score();
 </script>
 
