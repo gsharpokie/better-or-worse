@@ -152,7 +152,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid va
       <div class="stat"><span class="n" id="sDone">0</span><span class="t" id="sOf">of 0 answered</span></div>
       <div class="stat pess"><span class="n" id="sPess">0</span><span class="t">too pessimistic</span></div>
       <div class="stat opt"><span class="n" id="sOpt">0</span><span class="t">too optimistic</span></div>
-      <div class="sbtns"><button type="button" class="btn" id="revealAll">Reveal all</button><button type="button" class="btn" id="restart">Start over</button></div>
+      <div class="sbtns"><button type="button" class="btn" id="revealAll">Reveal all answers</button><button type="button" class="btn" id="restart">Start over</button></div>
     </div>
     <div class="prog" aria-hidden="true"><span id="prog"></span></div>
   </div>
@@ -534,7 +534,7 @@ function openDrawer(id, from){
   const d = DATA.find(x => x.id === id), o = outcome(d), p = pts(d), cat = CATS.find(c => c.id === d.cat);
   lastFocus = from || null;
   drawer.innerHTML = `
-    <div class="dtop"><span class="lab">${cat.name}</span><button type="button" class="close">Close ✕</button></div>
+    <div class="dtop"><span class="lab">${cat.name}</span><button type="button" class="close">Close details <span aria-hidden="true">✕</span></button></div>
     <h3 id="dTitle">${d.title}</h3>
     <div class="verdict"><span class="chip ${o.verdict}">${LABEL[o.verdict]}</span><span class="yours">${pctStr(o.rel)} since ${p[0].year}</span></div>
     ${since2000(d)}
